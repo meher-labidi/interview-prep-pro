@@ -148,7 +148,7 @@ class StrayColumnMigrationTests(BaseAPITestCase):
                 return {c.name for c in connection.introspection.get_table_description(cursor, table)}
 
         with connection.cursor() as cursor:
-            cursor.execute(f"ALTER TABLE {table} ADD COLUMN email_verified bool NOT NULL DEFAULT 0")
+            cursor.execute(f"ALTER TABLE {table} ADD COLUMN email_verified bool NOT NULL DEFAULT FALSE")
         self.assertIn("email_verified", columns())
 
         class Editor:  # the migration only needs the connection, quote_name and execute
